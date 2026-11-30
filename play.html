@@ -3,18 +3,48 @@
 <head>
 <meta charset="utf-8">
 <title>Aftershift (REA port) — play</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
-  body { margin: 0; background: #14161c; color: #e8e8e8; font-family: system-ui, sans-serif; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
-  h1 { font-size: 20px; margin: 0 0 8px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #14161c; color: #e8e8e8; font-family: system-ui, sans-serif; }
+  body { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 12px 16px 20px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
   p { margin: 6px 0; color: #b9bec9; font-size: 14px; }
-  canvas { display: block; width: 100%; background: #1d2230; border: 1px solid #333a4d; }
+  canvas { display: block; width: 100%; height: auto; background: #1d2230; border: 1px solid #333a4d; border-radius: 8px; touch-action: none; }
   .row { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; align-items: center; }
-  button, select { background: #2a3042; color: #e8e8e8; border: 1px solid #444c63; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  button, select { background: #2a3042; color: #e8e8e8; border: 1px solid #444c63; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; }
   button:hover, select:hover { background: #343c55; }
+  button.active { background: #3a5a8a; border-color: #6ea8e8; }
   .keys { font-size: 13px; color: #b9bec9; }
   .keys b { color: #e8e8e8; }
+  /* Touch pad: hidden on desktop, shown on touch devices (body.touch) or via toggle. */
+  #touchpad { display: none; margin-top: 12px; gap: 12px; justify-content: space-between; }
+  body.touch #touchpad, body.showpad #touchpad { display: flex; }
+  .pad-group { display: grid; gap: 8px; }
+  .dpad { grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 56px); }
+  .actions { grid-template-columns: repeat(2, 72px); grid-template-rows: repeat(2, 56px); }
+  .padbtn {
+    display: flex; align-items: center; justify-content: center;
+    min-width: 56px; min-height: 56px; padding: 0;
+    font-size: 20px; font-weight: 700; color: #e8e8e8;
+    background: #2a3042; border: 2px solid #444c63; border-radius: 12px;
+    touch-action: none; -webkit-user-select: none; user-select: none;
+  }
+  .padbtn.held { background: #3a5a8a; border-color: #8ec2ff; transform: scale(0.94); }
+  .padbtn.small { font-size: 14px; }
+  .padbtn.guard { border-color: #5a7ea8; }
+  .padbtn.light { border-color: #c9a13a; }
+  .padbtn.heavy { border-color: #c96a3a; }
+  .padbtn.special { border-color: #8a5ac9; }
+  @media (max-width: 480px) {
+    .wrap { padding: 8px 10px 16px; }
+    h1 { font-size: 17px; }
+    p, .keys { font-size: 12px; }
+    .dpad { grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 54px); }
+    .actions { grid-template-columns: repeat(2, 66px); grid-template-rows: repeat(2, 54px); }
+    .padbtn { min-width: 54px; min-height: 54px; }
+  }
 </style>
 </head>
 <body>
@@ -36,12 +66,29 @@
       <option value="stock">Stock (3 stocks)</option>
     </select>
     <label><input type="checkbox" id="boxes"> show hitboxes</label>
+    <button id="padToggle">Touch controls</button>
+  </div>
+  <div id="touchpad">
+    <div class="pad-group dpad">
+      <span></span>
+      <button class="padbtn" data-bit="4" aria-label="Jump">&#9650;</button>
+      <span></span>
+      <button class="padbtn" data-bit="1" aria-label="Left">&#9664;</button>
+      <button class="padbtn" data-bit="8" aria-label="Down">&#9660;</button>
+      <button class="padbtn" data-bit="2" aria-label="Right">&#9654;</button>
+    </div>
+    <div class="pad-group actions">
+      <button class="padbtn guard small" data-bit="16">Guard</button>
+      <button class="padbtn light small" data-bit="32">Light</button>
+      <button class="padbtn heavy small" data-bit="64">Heavy</button>
+      <button class="padbtn special small" data-bit="128">Special</button>
+    </div>
   </div>
   <p class="keys"><b>P1:</b> A/D move, W jump, S down, R guard, F light, G heavy, H special.
   <b>P2:</b> arrows move/jump/down, Right Shift guard, J light, K heavy, L special.</p>
   <p class="keys">Forge is the orange bruiser (108 HP, slow, hard hits). Relay is the
   blue zoner (92 HP, fast, fires a pulse). In CPU mode, player two is the
-  reference CPU.</p>
+  reference CPU. On a phone, use the on-screen buttons for player one.</p>
 </div>
 <script type="module" src="./src/play.mjs"></script>
 </body>
