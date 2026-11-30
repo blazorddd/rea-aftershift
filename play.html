@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aftershift (REA port) — play</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; background: #14161c; color: #e8e8e8; font-family: system-ui, sans-serif; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { margin: 6px 0; color: #b9bec9; font-size: 14px; }
+  canvas { display: block; width: 100%; background: #1d2230; border: 1px solid #333a4d; }
+  .row { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; align-items: center; }
+  button, select { background: #2a3042; color: #e8e8e8; border: 1px solid #444c63; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  button:hover, select:hover { background: #343c55; }
+  .keys { font-size: 13px; color: #b9bec9; }
+  .keys b { color: #e8e8e8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Aftershift — REA port (clean-room rebuild)</h1>
+  <p>A two-player fighting game. The simulation is a fixed 60 Hz tick with a
+  seeded random source; it reproduces the original engine frame for frame
+  (see GAME.md and the recorded tapes).</p>
+  <canvas id="game" width="960" height="540"></canvas>
+  <div class="row">
+    <button id="restart">Restart match</button>
+    <button id="mode">Mode: local 2P</button>
+    <select id="stage">
+      <option value="freight">Freight Terminal</option>
+      <option value="overpass">Skyline Overpass</option>
+    </select>
+    <select id="rule">
+      <option value="health">Health (best of 3)</option>
+      <option value="stock">Stock (3 stocks)</option>
+    </select>
+    <label><input type="checkbox" id="boxes"> show hitboxes</label>
+  </div>
+  <p class="keys"><b>P1:</b> A/D move, W jump, S down, R guard, F light, G heavy, H special.
+  <b>P2:</b> arrows move/jump/down, Right Shift guard, J light, K heavy, L special.</p>
+  <p class="keys">Forge is the orange bruiser (108 HP, slow, hard hits). Relay is the
+  blue zoner (92 HP, fast, fires a pulse). In CPU mode, player two is the
+  reference CPU.</p>
+</div>
+<script type="module" src="./src/play.mjs"></script>
+</body>
+</html>
